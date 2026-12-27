@@ -16,4 +16,10 @@ class DishEntityModerationDtoMapperTest extends TestBase {
     void productToString() {
         assertThat(mapper.productToString(ProductQuantity.builder().product(Product.builder().productName("bread").build()).build())).isEqualTo("bread");
     }
+
+    @Test
+    void emptyProductsToString() {
+        assertThat(mapper.productToString(ProductQuantity.builder().product(Product.builder().productName("butter").build()).quantityProduct("").build()))
+                .isEqualTo("butter");
+    }
 }
