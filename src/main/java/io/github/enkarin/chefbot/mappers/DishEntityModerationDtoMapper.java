@@ -10,6 +10,8 @@ import org.mapstruct.MappingConstants;
 import java.util.Optional;
 import java.util.Set;
 
+import static java.util.function.Predicate.not;
+
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface DishEntityModerationDtoMapper {
     @Mapping(target = "name", source = "dishName")
@@ -21,6 +23,7 @@ public interface DishEntityModerationDtoMapper {
     Set<String> productsToString(Set<ProductQuantity> products);
 
     default String productToString(final ProductQuantity productQuantity) {
-        return productQuantity.getProduct().getProductName().concat(Optional.ofNullable(productQuantity.getQuantityProduct()).map(": "::concat).orElse(""));
+        return productQuantity.getProduct().getProductName()
+                .concat(Optional.ofNullable(productQuantity.getQuantityProduct()).filter(not(String::isBlank)).map(": "::concat).orElse(""));
     }
 }
